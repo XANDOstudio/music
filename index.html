@@ -10,15 +10,15 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://gorestrike-music-studio.dunov31.chatgpt.site; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; media-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>GoreStrike · Музыкальная мастерская</title>
 <link rel="icon" href="./brand.svg">
-<link rel="stylesheet" href="./studio.css?v=cdb7bee4c1ff">
-<script type="module" src="./studio.js?v=cdb7bee4c1ff"></script>
+<link rel="stylesheet" href="./studio.css?v=8517abf58b8f">
+<script type="module" src="./studio.js?v=8517abf58b8f"></script>
 </head>
 <body class="community">
 <header class="mast">
  <div class="wrap mastrow">
  <a class="brandlock" aria-label="GoreStrike Music Studio" href="#create"><img src="./brand.svg" alt="" width="43" height="43"><span>GoreStrike<small>MUSIC STUDIO</small></span></a>
  <nav class="tabs" aria-label="Разделы"><a id="make" href="#create" aria-current="page"><i data-symbol="wave"></i>Редактор</a><a id="mine" href="#mine"><i data-symbol="tray"></i>Мои заявки<span hidden id="total"></span></a></nav>
- <div class="top-tools"><button data-cmd="help" class="helpbtn" type="button" aria-label="Как это работает"><i data-symbol="help"></i><span>Как это работает</span></button><button type="button" id="news-open" class="news-icon" aria-label="Уведомления" aria-haspopup="dialog" aria-controls="news-panel"><i data-symbol="bell"></i><b id="news-num" hidden></b></button><button type="button" data-cmd="me"  class="myicon" title="Профиль автора" aria-label="Профиль автора"><i data-symbol="person"></i></button></div>
+ <div class="top-tools"><button data-cmd="help" class="helpbtn" type="button" aria-label="Как это работает"><i data-symbol="help"></i><span>Как это работает</span></button><button type="button" class="gs-language-control" aria-label="Сменить язык">RU</button><button type="button" id="news-open" class="news-icon" aria-label="Уведомления" aria-haspopup="dialog" aria-controls="news-panel"><i data-symbol="bell"></i><b id="news-num" hidden></b></button><button type="button" data-cmd="me"  class="myicon" title="Профиль автора" aria-label="Профиль автора"><i data-symbol="person"></i></button></div>
  </div>
 </header>
 <dialog id="news-panel" aria-labelledby="news-title">
@@ -28,7 +28,7 @@
  <div class="notification-optin"></div>
 </dialog>
 <dialog id="award" aria-labelledby="award-title" aria-describedby="award-message"></dialog>
-<aside aria-label="Новости заявки" id="news-toast" hidden></aside><div role="status" id="news-aria" class="news-sr"></div>
+<aside aria-label="Новости заявки" id="news-toast" hidden></aside><div role="status" id="news-aria" translate="no" class="news-sr"></div>
 <main id="canvas-root" class="wrap">
  <div id="service" class="service-info" role="status" hidden></div>
  <div id="draft-note" hidden></div>
@@ -47,7 +47,7 @@
   </article>
   <div class="disc-shelf">
    <div class="shelf-head"><h2>Уже в игре <span id="released-total"></span></h2><button id="shelf-toggle" type="button" data-cmd="shelf" hidden>Показать все</button></div>
-   <div id="catalog"></div>
+   <div id="catalog" translate="no"></div>
   </div>
  </section>
  <div id="edit" hidden>
