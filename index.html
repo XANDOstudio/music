@@ -10,17 +10,24 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://gorestrike-music-studio.dunov31.chatgpt.site; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; media-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>GoreStrike · Музыкальная мастерская</title>
 <link rel="icon" href="./brand.svg">
-<link rel="stylesheet" href="./studio.css?v=75b4d759559f">
-<script type="module" src="./studio.js?v=75b4d759559f"></script>
+<link rel="stylesheet" href="./studio.css?v=795cbeac507b">
+<script type="module" src="./studio.js?v=795cbeac507b"></script>
 </head>
 <body class="community">
 <header class="mast">
  <div class="wrap mastrow">
  <a class="brandlock" aria-label="GoreStrike Music Studio" href="#create"><img src="./brand.svg" alt="" width="43" height="43"><span>GoreStrike<small>MUSIC STUDIO</small></span></a>
  <nav class="tabs" aria-label="Разделы"><a id="make" href="#create" aria-current="page"><i data-symbol="wave"></i>Редактор</a><a id="mine" href="#mine"><i data-symbol="tray"></i>Мои заявки<span hidden id="total"></span></a></nav>
- <div class="top-tools"><button data-cmd="help" class="helpbtn" type="button" aria-label="Как это работает"><i data-symbol="help"></i><span>Как это работает</span></button><button type="button" data-cmd="me" class="myicon" title="Профиль автора" aria-label="Профиль автора"><i data-symbol="person"></i></button></div>
+ <div class="top-tools"><button data-cmd="help" class="helpbtn" type="button" aria-label="Как это работает"><i data-symbol="help"></i><span>Как это работает</span></button><button type="button" id="news-open" class="news-icon" aria-label="Уведомления" aria-haspopup="dialog" aria-controls="news-panel"><i data-symbol="bell"></i><b id="news-num" hidden></b></button><button type="button" data-cmd="me"  class="myicon" title="Профиль автора" aria-label="Профиль автора"><i data-symbol="person"></i></button></div>
  </div>
 </header>
+<dialog id="news-panel" aria-labelledby="news-title">
+ <div class="news-top"><h2 id="news-title">Уведомления</h2><button id="news-close" type="button" aria-label="Закрыть" autofocus><i data-symbol="close"></i></button></div>
+ <div class="news-sub"><span id="news-count"></span><button type="button" id="news-clear" hidden>Прочитать все</button></div>
+ <div id="news-list"></div>
+ <div class="notification-optin"></div>
+</dialog>
+<aside aria-label="Новости заявки" id="news-toast" hidden></aside><div role="status" id="news-aria" class="news-sr"></div>
 <main id="canvas-root" class="wrap">
  <div id="service" class="service-info" role="status" hidden></div>
  <div id="draft-note" hidden></div>
@@ -48,7 +55,7 @@
   <div class="action-footer"><span id="progress-note"></span><button type="button" class="quiet-action kit-backup" data-cmd="backup">Сохранить копию</button><button type="button" class="emphasis" data-cmd="review">Оформить заявку</button></div>
  </div>
  <div id="review" hidden></div><div id="history" hidden></div><div id="done" hidden></div>
- <section id="process" role="status" hidden><div class="waiting-icon"><i data-symbol="wave"></i></div><h2 id="busy-title">Готовлю трек</h2><progress max="1" value="0"></progress><p id="busy-note"></p><button class="quiet-action" type="button" data-cmd="cancel" hidden>Отменить</button></section>
+ <section id="process" role="status" hidden><div class="waiting-icon"><i data-symbol="wave"></i></div><h2 id="busy-title">Готовлю трек</h2><progress aria-labelledby="busy-title" max="1" value="0"></progress><strong id="parts-info" hidden></strong><p id="busy-note"></p><button class="quiet-action" type="button" id="pause-upload" hidden>На паузу</button></section>
  <noscript>Для редактора нужен JavaScript. Включи его и обнови страницу.</noscript>
 </main>
 <footer class="wrap byline"><span>© X&amp;O Studio</span><button data-cmd="privacy">Данные и правила</button><a href="./NOTICE.txt" target="_blank" rel="noopener">MP3 · LAME</a><a href="./OFL.txt" target="_blank" rel="noopener">Manrope</a></footer>
