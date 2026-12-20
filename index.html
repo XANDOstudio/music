@@ -10,8 +10,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://gorestrike-music-studio.dunov31.chatgpt.site; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; media-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>GoreStrike · Музыкальная мастерская</title>
 <link rel="icon" href="./brand.svg">
-<link rel="stylesheet" href="./studio.css?v=147446e4790e">
-<script type="module" src="./studio.js?v=147446e4790e"></script>
+<link rel="stylesheet" href="./studio.css?v=d25b29d9bb09">
+<script type="module" src="./studio.js?v=d25b29d9bb09"></script>
 </head>
 <body class="community">
 <header class="mast">
@@ -33,6 +33,7 @@
     <p>Выбери музыку для начала раунда, победы и MVP. Послушай, как она звучит в матче, и отправь набор на проверку.</p>
     <div class="choose"><button type="button" data-cmd="pick" class="emphasis"><i data-symbol="import"></i>Выбрать трек</button><span>или перетащи сюда</span></div>
     <small>MP3, WAV, FLAC, M4A, OGG · до 15 минут и 96 МБ</small>
+    <button class="kit-open" type="button" data-cmd="loadkit">Открыть .gskit</button>
    </div>
    <div class="drop-msg">Отпусти, чтобы открыть трек</div>
   </article>
@@ -44,14 +45,15 @@
  <div id="edit" hidden>
   <div id="top-line" class="top-line"></div>
   <section id="music-desk" aria-label="Редактор трека"></section>
-  <div class="action-footer"><span id="progress-note"></span><button type="button" class="emphasis" data-cmd="review">Оформить заявку</button></div>
+  <div class="action-footer"><span id="progress-note"></span><button type="button" class="quiet-action kit-backup" data-cmd="backup">Сохранить копию</button><button type="button" class="emphasis" data-cmd="review">Оформить заявку</button></div>
  </div>
  <div id="review" hidden></div><div id="history" hidden></div><div id="done" hidden></div>
  <section id="process" role="status" hidden><div class="waiting-icon"><i data-symbol="wave"></i></div><h2 id="busy-title">Готовлю трек</h2><progress max="1" value="0"></progress><p id="busy-note"></p><button class="quiet-action" type="button" data-cmd="cancel" hidden>Отменить</button></section>
  <noscript>Для редактора нужен JavaScript. Включи его и обнови страницу.</noscript>
 </main>
 <footer class="wrap byline"><span>© X&amp;O Studio</span><button data-cmd="privacy">Данные и правила</button><a href="./NOTICE.txt" target="_blank" rel="noopener">MP3 · LAME</a><a href="./OFL.txt" target="_blank" rel="noopener">Manrope</a></footer>
-<input id="audioFile" type="file" accept=".mp3,.wav,.flac,.ogg,.m4a,audio/mpeg,audio/wav,audio/flac,audio/ogg,audio/mp4" hidden>
+<input id="kitFile" type="file" accept=".gskit" hidden>
+<input id="audioFile" type="file" accept=".gskit,.mp3,.wav,.flac,.ogg,.m4a,audio/mpeg,audio/wav,audio/flac,audio/ogg,audio/mp4" hidden>
 <input id="artFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
 <div id="notifications" role="status" aria-live="polite"></div><dialog id="modal"></dialog>
 </body></html>
